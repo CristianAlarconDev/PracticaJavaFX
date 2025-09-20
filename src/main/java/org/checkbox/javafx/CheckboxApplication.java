@@ -23,11 +23,18 @@ public class CheckboxApplication extends Application{
 
     public VBox crearLayout(){
         VBox layout = new VBox(10);
-        ChoiceBox<Color> colores = new ChoiceBox<>();
-        colores.getItems().addAll(Color.RED, Color.BLUE, Color.YELLOW, Color.GREEN);
-        colores.setValue(Color.GREEN);
-        Label label = new Label("Elegi tu color favorito:");
-        layout.getChildren().addAll(label, colores);
+        ChoiceBox<Color> coloresBox = new ChoiceBox<>();
+        coloresBox.getItems().addAll(Color.RED, Color.BLUE, Color.YELLOW, Color.GREEN);
+        coloresBox.setValue(Color.GREEN);
+        Label titulo = new Label("Elegi un color");
+        Label mostrarColor = new Label("Mira el cambio de color!");
+
+        coloresBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            mostrarColor.setTextFill(newVal);
+        });
+
+        layout.getChildren().addAll(titulo, coloresBox, mostrarColor);
+
         return layout;
 
     }
