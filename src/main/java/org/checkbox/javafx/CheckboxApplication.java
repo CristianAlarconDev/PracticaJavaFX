@@ -28,7 +28,7 @@ public class CheckboxApplication extends Application{
         coloresBox.setValue(Color.GREEN);
         Label titulo = new Label("Elegi un color");
         Label mostrarColor = new Label("Mira el cambio de color!");
-
+        mostrarColor.setTextFill(coloresBox.getValue());
         coloresBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             mostrarColor.setTextFill(newVal);
         });
