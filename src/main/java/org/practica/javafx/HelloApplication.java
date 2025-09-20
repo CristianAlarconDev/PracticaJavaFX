@@ -17,14 +17,15 @@ public class HelloApplication extends Application {
 
         Label instruccionLabel = new Label("Ingrese su nombre:");
 
-        TextField nombreIngresado = new TextField();
+        TextField nombreingresado = new TextField();
+        nombreingresado.setPromptText("Escriba aqui su nombre...");
 
         Label saludoLabel = new Label();
 
         Button ingresarBtn = new Button("Ingresar");
 
         ingresarBtn.setOnAction(e -> {
-            String nombre = nombreIngresado.getText();
+            String nombre = nombreingresado.getText();
             if (nombre == null || nombre.isBlank()) {
                 nombre = "Desconocido";
             }
@@ -32,7 +33,7 @@ public class HelloApplication extends Application {
         });
 
 
-        root.getChildren().addAll(instruccionLabel, nombreIngresado, ingresarBtn, saludoLabel);
+        root.getChildren().addAll(instruccionLabel, nombreingresado, ingresarBtn, saludoLabel);
 
         Scene scene = new Scene(root, 300, 250);
         stage.setTitle("Bienvenido!!!");
@@ -42,4 +43,21 @@ public class HelloApplication extends Application {
 
     }
 
+    public VBox crearLayout(){
+        VBox layout = new VBox(10);
+        Label tituloLabel = new Label("Ingrese su nombre:");
+
+        TextField nombreIngresado = new TextField();
+        nombreIngresado.setPromptText("Escriba aqui su nombre...");
+
+        Label saludoLabel = new Label();
+
+        Button ingresarBtn = new Button("Ingresar");
+        ingresarBtn.setOnAction(e -> {
+            SaludoServicio saludoServicio = new SaludoServicio();
+            String nombre = saludoServicio.generarSaludo(nombreIngresado.getText());
+        });
+        layout.getChildren().addAll(tituloLabel, nombreIngresado, ingresarBtn, saludoLabel);
+        return layout;
+    }
 }
