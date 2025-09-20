@@ -1,6 +1,6 @@
 package org.checkbox.javafx;
 
-import java.awt.*;
+import javafx.scene.paint.Color;
 
 public class ColorChoice {
     private String colorString;
@@ -12,13 +12,13 @@ public class ColorChoice {
     }
 
     public Color getColor() {
-        return color;
+        return this.color;
     }
     public String getColorNombre() {
-        return colorString;
+        return this.colorString;
     }
     @Override
     public String toString(){
-        return colorString;
+        return this.colorString;
     }
 }
