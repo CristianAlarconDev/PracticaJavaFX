@@ -8,7 +8,6 @@ import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.Scene;
 
-import java.io.IOException;
 
 public class HelloApplication extends Application {
     @Override
