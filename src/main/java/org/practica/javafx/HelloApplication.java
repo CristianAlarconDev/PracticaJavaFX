@@ -25,20 +25,37 @@ public class HelloApplication extends Application {
 
     public VBox crearLayout(){
         VBox layout = new VBox(10);
-        Label tituloLabel = new Label("Ingrese su nombre:");
 
-        TextField nombreIngresado = new TextField();
-        nombreIngresado.setPromptText("Escriba aqui su nombre...");
-
-        Label saludoLabel = new Label();
-
+        Label tituloLabel = crearLabel("Ingrese su nombre:");
+        TextField nombreIngresado = pedirNombre();
+        Label saludoLabel = crearLabel();
         Button ingresarBtn = new Button("Ingresar");
-        ingresarBtn.setOnAction(e -> {
-            SaludoServicio saludoServicio = new SaludoServicio();
-            String saludo = saludoServicio.generarSaludo(nombreIngresado.getText());
-            saludoLabel.setText(saludo);
+
+        ingresarBtn.setOnAction(e ->{
+                saludarUsuario(nombreIngresado, saludoLabel);
         });
+
         layout.getChildren().addAll(tituloLabel, nombreIngresado, ingresarBtn, saludoLabel);
         return layout;
     }
+    private Label crearLabel(String texto){
+        Label label = new Label(texto);
+        return label;
+    }
+
+    private Label crearLabel(){
+        return crearLabel("");
+    }
+    private TextField pedirNombre(){
+        TextField nombre = new TextField();
+        nombre.setPromptText("Escriba aqui su nombre...");
+        return nombre;
+    }
+    private void saludarUsuario(TextField nombreCampo, Label saludoLabel){
+        SaludoServicio saludoServicio = new SaludoServicio();
+        String saludo = saludoServicio.generarSaludo(nombreCampo.getText());
+        saludoLabel.setText(saludo);
+
+    }
+
 }
