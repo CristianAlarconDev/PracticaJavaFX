@@ -13,29 +13,9 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage){
-        VBox root = new VBox(10);
+        VBox layout = crearLayout();
 
-        Label instruccionLabel = new Label("Ingrese su nombre:");
-
-        TextField nombreingresado = new TextField();
-        nombreingresado.setPromptText("Escriba aqui su nombre...");
-
-        Label saludoLabel = new Label();
-
-        Button ingresarBtn = new Button("Ingresar");
-
-        ingresarBtn.setOnAction(e -> {
-            String nombre = nombreingresado.getText();
-            if (nombre == null || nombre.isBlank()) {
-                nombre = "Desconocido";
-            }
-            saludoLabel.setText("Hola " + nombre + "!");
-        });
-
-
-        root.getChildren().addAll(instruccionLabel, nombreingresado, ingresarBtn, saludoLabel);
-
-        Scene scene = new Scene(root, 300, 250);
+        Scene scene = new Scene(layout, 300, 250);
         stage.setTitle("Bienvenido!!!");
         stage.setScene(scene);
         stage.sizeToScene();
@@ -55,7 +35,8 @@ public class HelloApplication extends Application {
         Button ingresarBtn = new Button("Ingresar");
         ingresarBtn.setOnAction(e -> {
             SaludoServicio saludoServicio = new SaludoServicio();
-            String nombre = saludoServicio.generarSaludo(nombreIngresado.getText());
+            String saludo = saludoServicio.generarSaludo(nombreIngresado.getText());
+            saludoLabel.setText(saludo);
         });
         layout.getChildren().addAll(tituloLabel, nombreIngresado, ingresarBtn, saludoLabel);
         return layout;
