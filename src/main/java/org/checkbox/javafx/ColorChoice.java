@@ -18,4 +18,5 @@ public class ColorChoice {
     public String toString(){
         return this.colorString;
     }
+
 }
