@@ -38,20 +38,19 @@ public class CheckboxApplication extends Application{
                 new ColorChoice("Verde", Color.GREEN));
         ColorChoice defecto = coloresBox.getItems().get(3);
         coloresBox.setValue(defecto);
+        mostrarColor.setTextFill(defecto.getColor());
     }
-
-    private VBox crearLayout(){
-        VBox layout = new VBox(10);
-        inicializarColores();
-
+    private void iniciarBindings(){
         coloresBox.valueProperty().addListener(
                 (_,
                  _, nuevoColor) -> {
-            cambioColor(nuevoColor, mostrarColor);
-        });
-
-        layout.getChildren().addAll(titulo, coloresBox, mostrarColor);
-
+                    cambioColor(nuevoColor, mostrarColor);
+                });
+    }
+    private VBox crearLayout(){
+        inicializarColores();
+        iniciarBindings();
+        VBox layout = new VBox(10, titulo, coloresBox, mostrarColor);
         return layout;
 
     }
@@ -62,6 +61,4 @@ public class CheckboxApplication extends Application{
             labelColor.setTextFill(Color.BLACK);
         }
     }
-
-
 }
