@@ -10,9 +10,17 @@ import javafx.scene.paint.Color;
 import javafx.scene.Scene;
 
 public class CheckboxApplication extends Application{
-    public void start(Stage stage){
-        VBox layout = crearLayout();
+    private ChoiceBox<ColorChoice> coloresBox;
+    private Label titulo;
+    private Label mostrarColor;
 
+    @Override
+    public void start(Stage stage){
+        this.coloresBox = new ChoiceBox<>();
+        this.titulo = new Label("Elegi un color");
+        this.mostrarColor = new Label("Mira el cambio de color!");
+
+        VBox layout = crearLayout();
         Scene scene = new Scene(layout, 300, 250);
         stage.setTitle("Checkbox de Test");
         stage.setScene(scene);
@@ -21,20 +29,14 @@ public class CheckboxApplication extends Application{
 
     }
 
-    public VBox crearLayout(){
+    private VBox crearLayout(){
         VBox layout = new VBox(10);
-        ChoiceBox<ColorChoice> coloresBox = new ChoiceBox<>();
-
-        coloresBox.getItems().addAll(
+        this.coloresBox.getItems().addAll(
                 new ColorChoice("Rojo", Color.RED),
                 new ColorChoice("Naranja", Color.ORANGE),
                 new ColorChoice("Azul", Color.BLUE),
                 new ColorChoice("Verde", Color.GREEN));
 
-
-
-        Label titulo = new Label("Elegi un color");
-        Label mostrarColor = new Label("Mira el cambio de color!");
         ColorChoice defecto = coloresBox.getItems().get(3);
 
         coloresBox.setValue(defecto);
@@ -58,4 +60,5 @@ public class CheckboxApplication extends Application{
             labelColor.setTextFill(Color.BLACK);
         }
     }
+
 }
