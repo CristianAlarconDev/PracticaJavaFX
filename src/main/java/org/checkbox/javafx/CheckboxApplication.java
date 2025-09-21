@@ -2,6 +2,7 @@ package org.checkbox.javafx;
 
 import javafx.application.Application;
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.ObjectBinding;
 import javafx.beans.binding.StringBinding;
 import javafx.scene.control.Label;
 import javafx.scene.control.ChoiceBox;
@@ -11,13 +12,13 @@ import javafx.scene.paint.Color;
 
 import javafx.scene.Scene;
 
-public class CheckboxApplication extends Application{
+public class CheckboxApplication extends Application {
     private ChoiceBox<ColorChoice> coloresBox;
     private Label titulo;
     private Label mostrarColor;
 
     @Override
-    public void start(Stage stage){
+    public void start(Stage stage) {
         this.coloresBox = new ChoiceBox<>();
         this.titulo = new Label("Elegi un color");
         this.mostrarColor = new Label("Mira el cambio de color!");
@@ -30,7 +31,8 @@ public class CheckboxApplication extends Application{
         stage.show();
 
     }
-    private void inicializarColores(){
+
+    private void inicializarColores() {
         this.coloresBox.getItems().addAll(
                 new ColorChoice("Rojo", Color.RED),
                 new ColorChoice("Naranja", Color.ORANGE),
@@ -40,25 +42,24 @@ public class CheckboxApplication extends Application{
         coloresBox.setValue(defecto);
         mostrarColor.setTextFill(defecto.getColor());
     }
-    private void iniciarBindings(){
-        coloresBox.valueProperty().addListener(
-                (_,
-                 _, nuevoColor) -> {
-                    cambioColor(nuevoColor, mostrarColor);
-                });
+
+    private void iniciarBindings() {
+        mostrarColor.textFillProperty().bind(cambioDeColorPorChoice());
     }
-    private VBox crearLayout(){
+
+    private ObjectBinding<Color> cambioDeColorPorChoice() {
+        return Bindings.createObjectBinding(
+                () -> coloresBox.getValue().getColor(),
+                coloresBox.valueProperty()
+        );
+    }
+
+    private VBox crearLayout() {
         inicializarColores();
         iniciarBindings();
         VBox layout = new VBox(10, titulo, coloresBox, mostrarColor);
         return layout;
 
     }
-    private void cambioColor(ColorChoice seleccion, Label labelColor) {
-        if (seleccion != null) {
-            labelColor.setTextFill(seleccion.getColor());
-        } else {
-            labelColor.setTextFill(Color.BLACK);
-        }
-    }
 }
+
