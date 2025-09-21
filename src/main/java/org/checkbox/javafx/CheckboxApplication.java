@@ -40,7 +40,7 @@ public class CheckboxApplication extends Application{
         coloresBox.setValue(defecto);
         mostrarColor.setTextFill(defecto.getColor());
 
-        coloresBox.getSelectionModel().selectedItemProperty().addListener(
+        coloresBox.valueProperty().addListener(
                 (obs, oldVal, nuevoColor) -> {
             cambioColor(nuevoColor, mostrarColor);
         });
