@@ -1,6 +1,8 @@
 package org.checkbox.javafx;
 
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.StringBinding;
 import javafx.scene.control.Label;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.layout.VBox;
@@ -28,19 +30,19 @@ public class CheckboxApplication extends Application{
         stage.show();
 
     }
-
-    private VBox crearLayout(){
-        VBox layout = new VBox(10);
+    private void inicializarColores(){
         this.coloresBox.getItems().addAll(
                 new ColorChoice("Rojo", Color.RED),
                 new ColorChoice("Naranja", Color.ORANGE),
                 new ColorChoice("Azul", Color.BLUE),
                 new ColorChoice("Verde", Color.GREEN));
-
         ColorChoice defecto = coloresBox.getItems().get(3);
-
         coloresBox.setValue(defecto);
-        mostrarColor.setTextFill(defecto.getColor());
+    }
+
+    private VBox crearLayout(){
+        VBox layout = new VBox(10);
+        inicializarColores();
 
         coloresBox.valueProperty().addListener(
                 (_,
@@ -60,5 +62,6 @@ public class CheckboxApplication extends Application{
             labelColor.setTextFill(Color.BLACK);
         }
     }
+
 
 }
