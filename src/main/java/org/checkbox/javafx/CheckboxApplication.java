@@ -41,8 +41,8 @@ public class CheckboxApplication extends Application{
         mostrarColor.setTextFill(defecto.getColor());
 
         coloresBox.valueProperty().addListener(
-                (colorChoiceObs,
-                 colorSeleccionado, nuevoColor) -> {
+                (_,
+                 _, nuevoColor) -> {
             cambioColor(nuevoColor, mostrarColor);
         });
 
