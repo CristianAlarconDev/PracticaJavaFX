@@ -40,13 +40,21 @@ public class CheckboxApplication extends Application{
         coloresBox.setValue(defecto);
         mostrarColor.setTextFill(defecto.getColor());
 
-        coloresBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            mostrarColor.setTextFill(newVal.getColor());
+        coloresBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, nuevoColor) -> {
+            mostrarColor.setTextFill(nuevoColor.getColor());
         });
 
         layout.getChildren().addAll(titulo, coloresBox, mostrarColor);
 
         return layout;
 
+    }
+    private void cambioColor(ColorChoice seleccion, Label labelColor) {
+        if (seleccion != null) {
+            labelColor.setTextFill(seleccion.getColor());
+        } else {
+            labelColor.setTextFill(Color.BLACK);
+        }
     }
 }
