@@ -14,9 +14,6 @@ public class ColorChoice {
     public Color getColor() {
         return this.color;
     }
-    public String getColorNombre() {
-        return this.colorString;
-    }
     @Override
     public String toString(){
         return this.colorString;
