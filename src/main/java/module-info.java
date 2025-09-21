@@ -1,7 +1,8 @@
 module org.practica.javafx {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
 
-    exports org.practica.javafx;     // tu paquete original
-    exports org.checkbox.javafx;      // el nuevo paquete con CheckboxApplication
+    exports org.practica.javafx;
+    exports org.checkbox.javafx;
 }
